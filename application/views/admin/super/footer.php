@@ -49,39 +49,55 @@ foreach ($systemInfos as $key => $systemInfo) {
     }
 }
 $questionEditor = $questionEditor ?? false;
+$imgBase = Yii::app()->baseUrl . '/upload/admintheme/oqsf_admin/images';
+$logoUrl = $imgBase . '/logo_footer.png'; 
 ?>
 <!-- Footer -->
-<footer class="container-fluid footer d-flex flex-grow-1 flex-column justify-content-end text-end">
-    <div>
-        <a data-bs-toggle="tooltip" title='<?php eT("Visit our website!"); ?>' href='https://community.limesurvey.org' target='_blank'>LimeSurvey Community Edition</a>
-        <?php if (Permission::model()->hasGlobalPermission('superadmin', 'read')) { ?>
-            <a href="#modalSystemInformation" data-bs-toggle="modal" title="<?= gT("Get system information") ?>">
-        <?php } ?>
-            <?php echo $versiontitle . "  " . $versionnumber . $buildtext; ?>
-            <?php if (Permission::model()->hasGlobalPermission('superadmin', 'read')) { ?>
-            </a>
-            <?php } ?>
+<footer class="text-white pt-5 pb-4 mt-5" style="background-color: #0c9e49 !important;">
+    <div class="container">
+        <div class="row g-4">
 
-        <!-- Support / Donate -->
-        <?php
-        $this->widget('ext.ButtonWidget.ButtonWidget', [
-            'name' => '',
-            'id' => 'donate-button',
-            'text' => gT('Donate'),
-            'icon' => 'ri-service-fill',
-            'iconPosition' => 'right',
-            'link' => 'https://donate.limesurvey.org',
-            'htmlOptions' =>
-            [
-                'class' => 'btn btn-primary btn-sm ms-4',
-                'title' => sprintf(gT("Support this project - Donate to %s!"), 'LimeSurvey'),
-                'data-bs-toggle' => 'tooltip',
-                'target' => '_blank'
-            ],
-        ]); ?>
+            <div class="col-md-4 mb-4">
+                <div class="d-flex align-items-center mb-3">
+                    <img src="<?php echo CHtml::encode($logoUrl); ?>" alt="Sondage OQSF" class="img-fluid w-50">
+                </div>
+                <p class="text-light small">L'Observatoire pour la qualité et la transparence des services financiers au Burkina Faso.</p>
+                <div class="d-flex">
+                    <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-4"></i></a>
+                    <a href="#" class="text-white me-3"><i class="bi bi-linkedin fs-4"></i></a>
+                    <a href="#" class="text-white me-3"><i class="bi bi-twitter fs-4"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="mb-3" style="color: #FFC107;">Informations</h5>
+                <ul class="list-unstyled">
+                    <li><a href="https://oqsf.bf" class="text-white text-decoration-none d-block mb-1"><i class="bi bi-chevron-right me-1"></i> OQSF</a></li>
+                    <li><a href="#" class="text-white text-decoration-none d-block mb-1"><i class="bi bi-chevron-right me-1"></i> Conditions d'utilisation</a></li>
+                    <li><a href="#" class="text-white text-decoration-none d-block mb-1"><i class="bi bi-chevron-right me-1"></i> Protection des données</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="mb-3" style="color: #FFC107;">Contact et Siège</h5>
+                <p class="text-light mb-1">
+                    <i class="bi bi-geo-alt-fill me-2"></i>Rue Balima Robert, Koulouba, Ouagadougou, Burkina Faso.
+                </p>
+                <p class="text-light mb-1">
+                    <i class="bi bi-telephone-fill me-2"></i> +226 25 33 40 02
+                </p>
+                <p class="text-light mb-1">
+                    <i class="bi bi-envelope-fill me-2"></i> contact.oqsf@example.com </p>
+            </div>
+        </div>
+
+        <hr class="my-4" style="border-color: #F8A437 !important;">
+
+        <div class="text-center small text-light">
+            Copyright &copy; 2025 Plateforme Sondage. Tous droits réservés.
+            | Partenariat <a href="https://oqsf.bf" style="color: #FFC107;" class="text-decoration-none">OQSF-BF</a>
+        </div>
     </div>
-    <!-- Help button -->
-    <?php $this->renderPartial('/admin/super/help_button_dropup', ['questionEditor' => $questionEditor]); ?>
 </footer>
 <div id="bottomScripts">
     <###end###>

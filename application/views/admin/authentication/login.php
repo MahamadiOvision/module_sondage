@@ -14,8 +14,7 @@ echo viewHelper::getViewTestTag('login');
 $imgBase = Yii::app()->baseUrl . '/upload/admintheme/oqsf_admin/images';
 $logoUrl = $imgBase . '/logo-white.png';   // mets ici ton logo (fond transparent si possible)
 $imgBase  = Yii::app()->baseUrl . '/upload/admintheme/oqsf_admin/images';
-$heroUrl  = $imgBase . '/login-hero.jpg';   // ← nouvelle image de fond pour la colonne gauche
-
+$heroUrl  = $imgBase . '/hero_background.png';   
 ?>
 
 <!-- ============================================================
@@ -40,7 +39,12 @@ $heroUrl  = $imgBase . '/login-hero.jpg';   // ← nouvelle image de fond pour l
 html, body {
   height: 100%;
   margin: 0;                /* <- enlève la marge par défaut du navigateur */
-  background: #eef1f6 !important;
+background-image: radial-gradient(
+    1200px 800px at 15% 10%, /* Taille de l'ellipse et point de départ */
+    rgba(12, 17, 13, 0.67), /* Vert OQSF plus opaque au centre */
+    rgba(14, 147, 40, 0.58) 60%, /* Vert OQSF moins opaque un peu plus loin */
+    rgba(28, 215, 65, 0) 100% /* Entièrement transparent à la fin */
+), url('<?= $heroUrl ?>') !important;
   overflow-x: hidden;       /* évite tout scroll horizontal */
 }
 

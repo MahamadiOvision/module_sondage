@@ -19,9 +19,11 @@
 
 html, body {
     height: 100%;
-    margin: 0;
+    margin-top: 10;
+    padding-top:20px;
 }
 
 #outerframeContainer {
     min-height: 88%;
 }
+
